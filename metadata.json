@@ -1,0 +1,6 @@
+{
+  "name": "উদ্যোগ (UDYOG) আবেদন ফরম",
+  "description": "উদ্যোগ (UDYOG) আবেদন ফরম ধাপে ধাপে মোবাইলেই নিজে পূরণ করুন — প্রতিটি প্রশ্নে নমুনা উত্তর, অটো হিসাব, অফিসিয়াল ফরমে প্রিন্ট-রেডি PDF।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
