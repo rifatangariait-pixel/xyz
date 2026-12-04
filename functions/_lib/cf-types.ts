@@ -23,6 +23,7 @@ export interface D1Database {
 }
 
 export interface CloudflareEnv {
+  ASSETS?: { fetch: (input: Request | string) => Promise<Response> };
   DB?: D1Database;
   ADMIN_PASSCODE?: string;
   SESSION_SECRET?: string;

@@ -8,6 +8,7 @@ import type {
   D1Result,
 } from '../../functions/_lib/cf-types';
 import { onRequest } from '../../functions/api/[[path]]';
+import worker from '../../worker';
 
 function createMockD1(): D1Database {
   const sqlite = new DatabaseSync(':memory:');
@@ -226,4 +227,27 @@ test('Cloudflare Pages Functions ADMIN_PASSCODE env override works', async () =>
   });
   assert.equal(subs.status, 200);
   assert.deepEqual(subs.data.submissions, []);
+});
+
+test('Worker entrypoint routes /api/* to API and other paths to ASSETS', async () => {
+  let assetCalledFor = '';
+  const env: CloudflareEnv = {
+    DB: createMockD1(),
+    ASSETS: {
+      async fetch(input: Request | string) {
+        assetCalledFor = typeof input === 'string' ? input : new URL(input.url).pathname;
+        return new Response('SPA_HTML', { status: 200 });
+      },
+    },
+  };
+
+  const apiRes = await worker.fetch(new Request('https://udyog.workers.dev/api/config'), env);
+  assert.equal(apiRes.status, 200);
+  const cfg = (await apiRes.json()) as Record<string, unknown>;
+  assert.equal(cfg.bkash, '01927743122');
+
+  const spaRes = await worker.fetch(new Request('https://udyog.workers.dev/admin'), env);
+  assert.equal(spaRes.status, 200);
+  assert.equal(await spaRes.text(), 'SPA_HTML');
+  assert.equal(assetCalledFor, '/admin');
 });
