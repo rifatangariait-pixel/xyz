@@ -2,8 +2,11 @@ name = "udyog-form"
 compatibility_date = "2025-12-01"
 pages_build_output_dir = "dist"
 
-[[d1_databases]]
-binding = "DB"
-database_name = "udyog-db"
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
-migrations_dir = "migrations"
+# Bind your D1 database named "DB" in Cloudflare Pages Dashboard:
+# Settings -> Bindings -> Add -> D1 database -> Variable name: DB
+# Or uncomment below and set your real database_id if deploying via Wrangler CLI:
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "udyog-db"
+# database_id = "your-d1-database-id"
+# migrations_dir = "migrations"

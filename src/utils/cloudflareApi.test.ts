@@ -6,8 +6,8 @@ import type {
   D1Database,
   D1PreparedStatement,
   D1Result,
-} from './_lib/cf-types';
-import { onRequest } from './api/[[path]]';
+} from '../../functions/_lib/cf-types';
+import { onRequest } from '../../functions/api/[[path]]';
 
 function createMockD1(): D1Database {
   const sqlite = new DatabaseSync(':memory:');
